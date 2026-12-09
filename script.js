@@ -170,7 +170,7 @@
   const lightboxClose = document.getElementById("lightboxClose");
 
   if (lightbox) {
-    document.querySelectorAll(".collage-card").forEach((card) => {
+    document.querySelectorAll(".collage-card, .leaf-card").forEach((card) => {
       card.addEventListener("click", () => {
         const img = card.querySelector("img");
         if (!img) return;
