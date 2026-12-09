@@ -656,8 +656,37 @@ textarea {
 
 .trust-icon {
   display: inline-flex;
-  color: var(--ink);
-  margin-bottom: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.25s ease;
+}
+
+.trust-item:hover .trust-icon {
+  transform: translateY(-3px);
+}
+
+.trust-item:nth-child(1) .trust-icon {
+  background-color: #e6f4ec;
+  color: #166534;
+}
+
+.trust-item:nth-child(2) .trust-icon {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.trust-item:nth-child(3) .trust-icon {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.trust-item:nth-child(4) .trust-icon {
+  background-color: #fef3c7;
+  color: #b45309;
 }
 
 .trust-item h3 {
