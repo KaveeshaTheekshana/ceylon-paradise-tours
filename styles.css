@@ -301,8 +301,9 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: #ffffff;
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(26, 58, 42, 0.05);
 }
 
 .header-inner {
@@ -1015,7 +1016,9 @@ textarea {
 
 .sig-img-wrap {
   position: relative;
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: 220px;
+  flex: 0 0 auto;
   overflow: hidden;
   background-color: var(--surface-alt);
 }
@@ -1333,7 +1336,8 @@ textarea {
 
 .bento-media {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 240px;
+  flex: 0 0 auto;
   overflow: hidden;
   background-color: var(--surface-alt);
 }
@@ -1460,6 +1464,7 @@ textarea {
 
 .leaf-frame {
   width: 100%;
+  flex: 0 0 auto;
   overflow: hidden;
   border: 2px solid #dfeae2;
   background-color: var(--surface);
@@ -2103,8 +2108,8 @@ textarea {
    ========================================================================== */
 @media (max-width: 768px) {
   body {
-    padding-bottom: 74px;
-    background-color: #fbfaf8;
+    padding-bottom: 0;
+    background-color: #ffffff;
   }
 
   .container {
@@ -2262,6 +2267,7 @@ textarea {
 
   .dest-card {
     scroll-snap-align: start;
+    min-height: 290px;
   }
 
   /* Mobile Split Offer Banner */
@@ -2329,7 +2335,11 @@ textarea {
 
   .bento-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px;
+  }
+
+  .bento-media {
+    height: 205px;
   }
 
   .bento-content {
@@ -2395,37 +2405,13 @@ textarea {
 
   .floating-whatsapp {
     right: 16px;
-    bottom: 78px;
-    width: 52px;
-    height: 52px;
+    bottom: 18px;
+    width: 54px;
+    height: 54px;
   }
 
-  /* App-like Sticky Bottom Bar */
   .mobile-sticky-bar {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 10px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px 10px 18px;
-    background-color: rgba(255, 255, 255, 0.96);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 12px 32px rgba(17, 17, 17, 0.14);
-  }
-
-  .m-bar-price strong {
-    display: block;
-    font-size: 13.5px;
-    line-height: 1.2;
-  }
-
-  .m-bar-price span {
-    font-size: 11.5px;
-    color: var(--ink-soft);
+    display: none !important;
   }
 }
 
