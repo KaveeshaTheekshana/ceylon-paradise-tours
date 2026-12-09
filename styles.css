@@ -2090,15 +2090,8 @@ textarea {
 
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 240px;
-  }
-
-  .bento-large {
-    grid-row: span 1;
-  }
-
-  .bento-wide {
-    grid-column: span 2;
+    grid-auto-rows: auto;
+    gap: 20px;
   }
 }
 
@@ -2134,9 +2127,10 @@ textarea {
 
   /* Full-bleed Wild Mobile Hero with Seamless Merge into White */
   .hero-section {
-    min-height: 510px;
-    height: 76svh;
-    max-height: 600px;
+    min-height: 540px;
+    height: auto;
+    max-height: none;
+    padding-top: 64px;
     align-items: flex-end;
   }
 
@@ -2292,9 +2286,14 @@ textarea {
   }
 
   .mission-collage {
-    grid-template-rows: 155px 155px;
+    grid-template-rows: 165px 165px;
     gap: 12px;
     padding: 4px;
+  }
+
+  .collage-card {
+    height: 100%;
+    width: 100%;
   }
 
   .collage-top-right {
@@ -2335,11 +2334,16 @@ textarea {
 
   .bento-grid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
     gap: 20px;
   }
 
+  .bento-card {
+    height: auto;
+  }
+
   .bento-media {
-    height: 205px;
+    height: 200px;
   }
 
   .bento-content {
