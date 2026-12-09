@@ -29,7 +29,7 @@
      ========================================================= */
   const slideMeta = [
     {
-      eyebrow: "CEYLON PARADISE TRAVEL",
+      eyebrow: "CEYLON PARADISE TRAVELS AND TOUR",
       title: "Ancient Wonders<br /><em>of Sri Lanka</em>",
       desc: "Climb Sigiriya's legendary rock fortress, ride misty tea-country rails, and track wild leopards & blue whales with your private chauffeur-guide."
     },
@@ -209,7 +209,7 @@
       const { title, days, price, pkg, route, highlights } = btn.dataset;
       selectedModalTour = { days, pkg };
 
-      modalMeta.textContent = `${days} DAYS · CEYLON PARADISE TRAVEL`;
+      modalMeta.textContent = `${days} DAYS · CEYLON PARADISE TRAVELS AND TOUR`;
       modalTitle.textContent = title;
       modalRoute.textContent = `Route: ${route}`;
       modalPrice.textContent = price;
@@ -364,7 +364,7 @@
       const notesText = bookNotes.value.trim() || "No extra notes";
 
       const formattedMessage = [
-        "*NEW TOUR BOOKING - CEYLON PARADISE TRAVEL*",
+        "*NEW TOUR BOOKING - CEYLON PARADISE TRAVELS AND TOUR*",
         "----------------------------------------",
         `*Guest Name:* ${guestName}`,
         `*Email:* ${guestEmail}`,
