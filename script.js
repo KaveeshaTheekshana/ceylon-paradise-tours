@@ -13,6 +13,7 @@
 
   function showSentinelLock(code, heading, desc) {
     document.documentElement.classList.remove("ks-verified", "ks-ready");
+    document.documentElement.classList.add("ks-tampered");
     const existingFb = document.getElementById("ksLockFallback");
     if (existingFb) existingFb.remove();
     if (document.getElementById("ksLockScreen")) return;
@@ -66,7 +67,14 @@
   }
 
   // Verified authorized environment
+  window.__KS_JS_ACTIVE = true;
   document.documentElement.classList.add("ks-verified");
+
+  // Auto-update copyright year
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 
   if (!_isBot) {
     // Block right-click, copy, cut, drag, and paste outside booking inputs
@@ -103,7 +111,7 @@
       }
     });
 
-    // Continuous DevTools debugger + timing + window-delta trap (works docked & undocked)
+    // Continuous DevTools debugger timing trap (works docked & undocked, zero sidebar false positives)
     let _lockedByDev = false;
     const triggerDevLock = () => {
       if (!_lockedByDev) {
@@ -120,19 +128,12 @@
       const t0 = performance.now();
       try { (function () {}).constructor("debugger")(); } catch (_) {}
       const t1 = performance.now();
-
-      const dim = window.innerWidth >= 769 && (
-        (window.outerWidth - window.innerWidth > 170) ||
-        (window.outerHeight - window.innerHeight > 170)
-      );
-
-      if (t1 - t0 > 60 || dim) {
+      if (t1 - t0 > 250) {
         triggerDevLock();
       }
     };
 
-    window.addEventListener("resize", checkDevTools, { passive: true });
-    window.setInterval(checkDevTools, 450);
+    window.setInterval(checkDevTools, 600);
   }
 
   /* =========================================================

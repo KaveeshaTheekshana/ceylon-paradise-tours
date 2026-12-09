@@ -63,17 +63,23 @@ select {
   user-select: text;
 }
 
-/* Tamper-proof KAVEEZ SENTINEL gate: hides site if script or origin guard is removed */
-html:not(.ks-verified) body > header,
-html:not(.ks-verified) body > main,
-html:not(.ks-verified) body > footer,
-html:not(.ks-verified) body > .floating-whatsapp,
-html:not(.ks-verified) body > .tour-modal,
-html:not(.ks-verified) body > .lightbox {
+/* Tamper-proof KAVEEZ SENTINEL gate: hides site if head guard is missing or tampered */
+html:not(.ks-ready) body > header,
+html:not(.ks-ready) body > main,
+html:not(.ks-ready) body > footer,
+html:not(.ks-ready) body > .floating-whatsapp,
+html:not(.ks-ready) body > .tour-modal,
+html:not(.ks-ready) body > .lightbox,
+html.ks-tampered body > header,
+html.ks-tampered body > main,
+html.ks-tampered body > footer,
+html.ks-tampered body > .floating-whatsapp,
+html.ks-tampered body > .tour-modal,
+html.ks-tampered body > .lightbox {
   display: none !important;
 }
 
-html.ks-verified .ks-lock-screen {
+html.ks-ready:not(.ks-tampered) .ks-lock-screen {
   display: none !important;
 }
 
@@ -435,13 +441,15 @@ textarea {
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.12;
+  gap: 5px;
+  line-height: 1.25;
 }
 
 .brand-name {
   font-family: var(--font-display);
   font-size: 23px;
   font-weight: 600;
+  line-height: 1.25;
   letter-spacing: 0.01em;
   color: var(--green);
 }
@@ -450,6 +458,7 @@ textarea {
   font-family: var(--font-ui);
   font-size: 9.5px;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-dark);
@@ -1817,10 +1826,16 @@ textarea {
 }
 
 .form-footnote {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   text-align: center;
   font-size: 12.5px;
+  line-height: 1.7;
   color: var(--ink-soft);
+}
+
+.nowrap-phone {
+  white-space: nowrap;
+  display: inline-block;
 }
 
 .booking-success {
