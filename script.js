@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const WHATSAPP_NUMBER = "94760246304"; // 0760246304
+  const WHATSAPP_NUMBER = "94775872075"; // +94 77 587 2075
 
   /* =========================================================
      1. SCROLL REVEAL (Lightweight IntersectionObserver)
@@ -267,7 +267,7 @@
   }
 
   /* =========================================================
-     6. BOOKING FORM -> AUTO-REDIRECT TO WHATSAPP (0760246304)
+     6. BOOKING FORM -> AUTO-REDIRECT TO WHATSAPP (+94 77 587 2075)
      ========================================================= */
   const bookDays = document.getElementById("bookDays");
   const bookVehicle = document.getElementById("bookVehicle");
@@ -384,7 +384,7 @@
 
       bookingSummaryText.innerHTML =
         `Thank you, <strong>${escapeHtml(guestName)}</strong>! ` +
-        `Opening WhatsApp (<strong>076 024 6304</strong>) in a new tab with your formatted ` +
+        `Opening WhatsApp (<strong>+94 77 587 2075</strong>) in a new tab with your formatted ` +
         `<strong>${escapeHtml(pkgText)}</strong> booking details.`;
 
       whatsappSendBtn.href = waUrl;
