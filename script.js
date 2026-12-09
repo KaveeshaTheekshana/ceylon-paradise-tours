@@ -103,23 +103,36 @@
       }
     });
 
-    // Continuous lightweight DevTools window-delta guard (desktop only)
-    const checkDevTools = () => {
-      if (window.innerWidth >= 769) {
-        const wDiff = window.outerWidth - window.innerWidth > 170;
-        const hDiff = window.outerHeight - window.innerHeight > 170;
-        if (wDiff || hDiff) {
-          try { Function("debugger")(); } catch (_) {}
-          showSentinelLock(
-            "ERR_DEVTOOLS_DETECTED",
-            "403 | Security Lock",
-            "Developer tools inspection is blocked. This protected source code cannot be inspected or copied."
-          );
-        }
+    // Continuous DevTools debugger + timing + window-delta trap (works docked & undocked)
+    let _lockedByDev = false;
+    const triggerDevLock = () => {
+      if (!_lockedByDev) {
+        _lockedByDev = true;
+        showSentinelLock(
+          "ERR_DEVTOOLS_DETECTED",
+          "403 | Security Lock",
+          "Developer tools inspection is blocked. This protected source code cannot be inspected or copied."
+        );
       }
     };
+
+    const checkDevTools = () => {
+      const t0 = performance.now();
+      try { (function () {}).constructor("debugger")(); } catch (_) {}
+      const t1 = performance.now();
+
+      const dim = window.innerWidth >= 769 && (
+        (window.outerWidth - window.innerWidth > 170) ||
+        (window.outerHeight - window.innerHeight > 170)
+      );
+
+      if (t1 - t0 > 60 || dim) {
+        triggerDevLock();
+      }
+    };
+
     window.addEventListener("resize", checkDevTools, { passive: true });
-    window.setInterval(checkDevTools, 1800);
+    window.setInterval(checkDevTools, 450);
   }
 
   /* =========================================================

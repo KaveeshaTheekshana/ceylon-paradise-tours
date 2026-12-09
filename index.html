@@ -41,7 +41,7 @@
   <meta name="twitter:description" content="Tailor-made Sri Lanka private tours: Sigiriya, Tea Country, Yala Safari, Sinharaja Rainforest &amp; Mirissa Whales. Free route plan in 24h." />
   <meta name="twitter:image" content="https://ceylonparadisetour.com/images/2.jpg" />
 
-  <!-- Pre-Render KAVEEZ SENTINEL Domain & DevTools Guard -->
+  <!-- Pre-Render KAVEEZ SENTINEL Domain & DevTools Guard (Runs BEFORE media preloads or body renders) -->
   <script id="ks-sentinel">
     (function(){
       var u=navigator.userAgent||"";
@@ -49,14 +49,26 @@
       var a=["Y2V5bG9ucGFyYWRpc2V0b3VyLmNvbQ==","d3d3LmNleWxvbnBhcmFkaXNldG91ci5jb20=","a2F2ZWVzaGF0aGVla3NoYW5hLmdpdGh1Yi5pbw=="];
       var h=(location.hostname||"").toLowerCase();
       var ok=b||(location.protocol!=="file:"&&a.some(function(x){try{return h===atob(x);}catch(e){return false;}}));
-      var dev=(!b&&window.innerWidth>=769&&((window.outerWidth-window.innerWidth>170)||(window.outerHeight-window.innerHeight>170)));
-      if(dev){try{debugger;}catch(e){}}
+      var dev=false;
+      if(!b){
+        var t0=(window.performance&&performance.now)?performance.now():Date.now();
+        try{(function(){}).constructor("debugger")();}catch(e){}
+        var t1=(window.performance&&performance.now)?performance.now():Date.now();
+        var dim=window.innerWidth>=769&&((window.outerWidth-window.innerWidth>170)||(window.outerHeight-window.innerHeight>170));
+        dev=(t1-t0>60)||dim;
+      }
       if(!ok||dev){
         window.__KS_BLOCKED=dev?"ERR_DEVTOOLS_DETECTED":"ERR_ORIGIN_MISMATCH";
         return;
       }
       window.__KS_KEY="cpt_ks_9477_ok";
       document.documentElement.classList.add("ks-ready");
+      ["2.jpg","4.jpg","1.jpg","3.jpg","5.jpg"].forEach(function(img,idx){
+        var l=document.createElement("link");
+        l.rel="preload";l.as="image";l.href="images/"+img;
+        if(idx===0)l.setAttribute("fetchpriority","high");
+        document.head.appendChild(l);
+      });
     })();
   </script>
 
@@ -64,12 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="images/2.jpg" fetchpriority="high" />
-  <link rel="preload" as="image" href="images/4.jpg" />
-  <link rel="preload" as="image" href="images/1.jpg" />
-  <link rel="preload" as="image" href="images/3.jpg" />
-  <link rel="preload" as="image" href="images/5.jpg" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 
   <!-- Rich Structured Data for Google Search (TravelAgency, WebSite, Breadcrumb, All 6 TouristTrips, FAQPage) -->
   <script type="application/ld+json">
@@ -1317,6 +1324,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>
