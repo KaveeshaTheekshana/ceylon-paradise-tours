@@ -302,6 +302,19 @@
     });
   });
 
+  document.querySelectorAll(".select-route-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const { routePkg, routeDays, routeNote } = btn.dataset;
+      if (bookDays && routeDays) bookDays.value = routeDays;
+      if (bookPackage && routePkg) {
+        const match = Array.from(bookPackage.options).find((o) => o.value === routePkg);
+        bookPackage.value = match ? routePkg : "Custom Tailor-Made Sri Lanka Tour";
+      }
+      if (bookNotes && routeNote) bookNotes.value = routeNote;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
   document.querySelectorAll("[data-select-tour]").forEach((card) => {
     card.addEventListener("click", () => {
       const spot = card.dataset.selectTour;
