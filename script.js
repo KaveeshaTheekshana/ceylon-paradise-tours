@@ -202,7 +202,7 @@
   const modalPrice = document.getElementById("modalPrice");
   const modalBookBtn = document.getElementById("modalBookBtn");
 
-  let selectedModalTour = { days: "10", pkg: "10-Day Classic Sri Lanka Circuit ($1,000)" };
+  let selectedModalTour = { days: "10", pkg: "10-Day Classic Sri Lanka Circuit ($900)" };
 
   document.querySelectorAll(".open-tour-modal").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -355,9 +355,9 @@
       const guestEmail = emailInput.value.trim();
       const guestPhone = phoneInput.value.trim();
       const days = Math.max(1, Number(bookDays.value) || 10);
-      const rate = bookVehicle.value === "van" ? 135 : 100;
+      const rate = bookVehicle.value === "van" ? 135 : 90;
       const total = days * rate;
-      const vehicleName = bookVehicle.value === "van" ? "Luxury KDH Van ($135/day)" : "Private Sedan Car ($100/day)";
+      const vehicleName = bookVehicle.value === "van" ? "Luxury KDH Van ($135/day)" : "Private Sedan Car ($90/day)";
       const guestsLabel = bookGuests.options[bookGuests.selectedIndex].text;
       const dateText = bookDate.value ? bookDate.value : "Flexible dates";
       const pkgText = bookPackage.value;
