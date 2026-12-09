@@ -386,18 +386,23 @@
 
       bookingSummaryText.innerHTML =
         `Thank you, <strong>${escapeHtml(guestName)}</strong>! ` +
-        `Redirecting you to WhatsApp (<strong>076 024 6304</strong>) with your formatted ` +
+        `Opening WhatsApp (<strong>076 024 6304</strong>) in a new tab with your formatted ` +
         `<strong>${escapeHtml(pkgText)}</strong> booking details.`;
 
       whatsappSendBtn.href = waUrl;
+      whatsappSendBtn.target = "_blank";
+      whatsappSendBtn.rel = "noopener noreferrer";
       bookingForm.hidden = true;
       bookingSuccess.hidden = false;
 
-      // Auto-redirect user directly to the WhatsApp chat with formatted message
-      const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
-      if (!opened) {
-        window.location.href = waUrl;
-      }
+      // Open WhatsApp in a separate tab without navigating away from this site
+      const tempLink = document.createElement("a");
+      tempLink.href = waUrl;
+      tempLink.target = "_blank";
+      tempLink.rel = "noopener noreferrer";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      tempLink.remove();
     });
 
     if (editBookingBtn) {
