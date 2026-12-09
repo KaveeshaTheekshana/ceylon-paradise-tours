@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ceylonparadisetravel.com/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/2.jpg</image:loc>
+      <image:title>Sigiriya Rock Fortress Sri Lanka — Ceylon Paradise Travel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/4.jpg</image:loc>
+      <image:title>Ella Nine Arch Bridge Sri Lanka — Ceylon Paradise Travel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/1.jpg</image:loc>
+      <image:title>Galle Fort UNESCO Heritage Sri Lanka — Ceylon Paradise Travel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/3.jpg</image:loc>
+      <image:title>Mirissa Blue Whale Watching Sri Lanka — Ceylon Paradise Travel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/6.jpg</image:loc>
+      <image:title>Yala National Park Leopard Safari Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/7.jpg</image:loc>
+      <image:title>Temple of the Sacred Tooth Relic Kandy Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/8.jpg</image:loc>
+      <image:title>Minneriya National Park Elephant Gathering Sri Lanka</image:title>
+    </image:image>
+  </url>
+</urlset>

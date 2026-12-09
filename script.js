@@ -1,0 +1,420 @@
+(() => {
+  "use strict";
+
+  const WHATSAPP_NUMBER = "94760246304"; // 0760246304
+
+  /* =========================================================
+     1. SCROLL REVEAL (Lightweight IntersectionObserver)
+     ========================================================= */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    const io = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* =========================================================
+     2. HERO AUTO-SLIDER + MOBILE STORY BARS + THUMB DOCK
+     ========================================================= */
+  const slideMeta = [
+    {
+      eyebrow: "CEYLON PARADISE TRAVEL",
+      title: "Discover Sri Lanka,<br /><em>Live Better</em>",
+      desc: "Climb ancient sky citadels, glide past misty tea ridges, and sail beside blue whales—crafted around your pace with a private chauffeur-guide.",
+      label: "01 / 05 · Sigiriya Rock Fortress",
+      locTitle: "Sigiriya, Cultural Triangle",
+      locSub: "UNESCO 5th-Century Sky Citadel"
+    },
+    {
+      eyebrow: "MISTY TEA HIGHLANDS",
+      title: "Scenic Rails,<br /><em>Emerald Hills</em>",
+      desc: "Glide across Ella's iconic Nine Arch Bridge through misty tea plantations, waterfalls, and cool mountain towns.",
+      label: "02 / 05 · Ella & Nine Arch Bridge",
+      locTitle: "Ella, Hill Country",
+      locSub: "Nine Arch Bridge & Ceylon Tea Estates"
+    },
+    {
+      eyebrow: "UNESCO HERITAGE COAST",
+      title: "Timeless Streets,<br /><em>Ocean Breezes</em>",
+      desc: "Stroll cobblestone ramparts inside 17th-century Galle Fort as golden sunsets meet the Indian Ocean.",
+      label: "03 / 05 · Galle Fort Peninsula",
+      locTitle: "Galle Fort, Southern Coast",
+      locSub: "17th-Century Dutch Coastal Ramparts"
+    },
+    {
+      eyebrow: "OCEAN EXPEDITIONS",
+      title: "Wild Seas,<br /><em>Blue Whales</em>",
+      desc: "Sail from Mirissa at dawn to witness majestic blue whales and playful dolphins in deep turquoise waters.",
+      label: "04 / 05 · Mirissa Whale Watching",
+      locTitle: "Mirissa, Deep South",
+      locSub: "Blue Whale & Dolphin Ocean Shelf"
+    },
+    {
+      eyebrow: "SOUTHERN SHORES",
+      title: "Golden Beaches,<br /><em>Endless Calm</em>",
+      desc: "Unwind along palm-fringed bays, coral lagoons, and historic coastal lighthouses at your own private pace.",
+      label: "05 / 05 · Southern Coastline",
+      locTitle: "Dondra & Southern Bays",
+      locSub: "Crystal Coral Lagoons & Lighthouses"
+    }
+  ];
+
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".hero-dot");
+  const heroThumbs = document.querySelectorAll("#heroThumbDock .hero-thumb");
+  const storyBars = document.querySelectorAll("#mobileStoryBars .story-bar");
+  const eyebrowEl = document.getElementById("heroEyebrow");
+  const titleEl = document.getElementById("heroTitle");
+  const descEl = document.getElementById("heroDesc");
+  const labelEl = document.getElementById("heroSlideLabel");
+  const locTitleEl = document.getElementById("heroLocTitle");
+  const locSubEl = document.getElementById("heroLocSub");
+  const heroSection = document.querySelector(".hero-section");
+
+  let activeSlide = 0;
+  let slideTimer = null;
+  const SLIDE_INTERVAL = 4800;
+
+  function syncStoryBars(idx) {
+    storyBars.forEach((bar, i) => {
+      bar.classList.remove("is-active", "is-done");
+      if (i < idx) bar.classList.add("is-done");
+      if (i === idx) {
+        void bar.offsetWidth;
+        bar.classList.add("is-active");
+      }
+    });
+  }
+
+  function goToSlide(index) {
+    const next = (index + slides.length) % slides.length;
+    if (next === activeSlide) return;
+
+    slides[activeSlide].classList.remove("is-active");
+    dots[activeSlide].classList.remove("is-active");
+    dots[activeSlide].setAttribute("aria-selected", "false");
+    if (heroThumbs[activeSlide]) heroThumbs[activeSlide].classList.remove("is-active");
+
+    activeSlide = next;
+
+    slides[activeSlide].classList.add("is-active");
+    dots[activeSlide].classList.add("is-active");
+    dots[activeSlide].setAttribute("aria-selected", "true");
+    if (heroThumbs[activeSlide]) heroThumbs[activeSlide].classList.add("is-active");
+    syncStoryBars(activeSlide);
+
+    const meta = slideMeta[activeSlide];
+    if (meta) {
+      eyebrowEl.textContent = meta.eyebrow;
+      titleEl.innerHTML = meta.title;
+      descEl.textContent = meta.desc;
+      labelEl.textContent = meta.label;
+      if (locTitleEl) locTitleEl.textContent = meta.locTitle;
+      if (locSubEl) locSubEl.textContent = meta.locSub;
+    }
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    slideTimer = window.setInterval(() => goToSlide(activeSlide + 1), SLIDE_INTERVAL);
+  }
+
+  function stopAutoSlide() {
+    if (slideTimer) {
+      window.clearInterval(slideTimer);
+      slideTimer = null;
+    }
+  }
+
+  if (slides.length > 1) {
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.index));
+        startAutoSlide();
+      });
+    });
+
+    heroThumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        goToSlide(Number(thumb.dataset.index));
+        startAutoSlide();
+      });
+    });
+
+    let touchStartX = 0;
+    heroSection.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    heroSection.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        goToSlide(diff < 0 ? activeSlide + 1 : activeSlide - 1);
+        startAutoSlide();
+      }
+    }, { passive: true });
+
+    startAutoSlide();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopAutoSlide();
+    } else {
+      startAutoSlide();
+    }
+  });
+
+  /* =========================================================
+     3. COLLAGE LIGHTBOX PREVIEW
+     ========================================================= */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  if (lightbox) {
+    document.querySelectorAll(".collage-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = card.dataset.caption || "";
+        lightbox.hidden = false;
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => {
+      lightbox.hidden = true;
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.hidden = true;
+    });
+  }
+
+  /* =========================================================
+     4. TOUR DETAILS MODAL
+     ========================================================= */
+  const tourModal = document.getElementById("tourModal");
+  const tourModalClose = document.getElementById("tourModalClose");
+  const modalMeta = document.getElementById("modalMeta");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalRoute = document.getElementById("modalRoute");
+  const modalHighlights = document.getElementById("modalHighlights");
+  const modalPrice = document.getElementById("modalPrice");
+  const modalBookBtn = document.getElementById("modalBookBtn");
+
+  let selectedModalTour = { days: "10", pkg: "10-Day Classic Sri Lanka Circuit ($1,000)" };
+
+  document.querySelectorAll(".open-tour-modal").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const { title, days, price, pkg, route, highlights } = btn.dataset;
+      selectedModalTour = { days, pkg };
+
+      modalMeta.textContent = `${days} DAYS · CEYLON PARADISE TRAVEL`;
+      modalTitle.textContent = title;
+      modalRoute.textContent = `Route: ${route}`;
+      modalPrice.textContent = price;
+
+      modalHighlights.innerHTML = "";
+      (highlights || "").split("|").forEach((item) => {
+        if (!item.trim()) return;
+        const li = document.createElement("li");
+        li.textContent = item.trim();
+        modalHighlights.appendChild(li);
+      });
+
+      tourModal.hidden = false;
+    });
+  });
+
+  if (tourModalClose) {
+    tourModalClose.addEventListener("click", () => {
+      tourModal.hidden = true;
+    });
+  }
+
+  if (tourModal) {
+    tourModal.addEventListener("click", (e) => {
+      if (e.target === tourModal) tourModal.hidden = true;
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (lightbox && !lightbox.hidden) lightbox.hidden = true;
+      if (tourModal && !tourModal.hidden) tourModal.hidden = true;
+    }
+  });
+
+  /* =========================================================
+     5. MOBILE MENU DRAWER
+     ========================================================= */
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = !mobileDrawer.hidden;
+      mobileDrawer.hidden = isOpen;
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* =========================================================
+     6. BOOKING FORM -> AUTO-REDIRECT TO WHATSAPP (0760246304)
+     ========================================================= */
+  const bookDays = document.getElementById("bookDays");
+  const bookVehicle = document.getElementById("bookVehicle");
+  const bookGuests = document.getElementById("bookGuests");
+  const bookDate = document.getElementById("bookDate");
+  const bookPackage = document.getElementById("bookPackage");
+  const bookNotes = document.getElementById("bookNotes");
+
+  if (bookDate) {
+    bookDate.min = new Date().toISOString().split("T")[0];
+  }
+
+  if (modalBookBtn) {
+    modalBookBtn.addEventListener("click", () => {
+      if (bookDays) bookDays.value = selectedModalTour.days;
+      if (bookPackage) {
+        const match = Array.from(bookPackage.options).find((o) => o.value === selectedModalTour.pkg);
+        bookPackage.value = match ? selectedModalTour.pkg : "Custom Tailor-Made Sri Lanka Tour";
+      }
+      tourModal.hidden = true;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  document.querySelectorAll(".bento-pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const exp = btn.closest(".bento-card").dataset.exp;
+      if (bookNotes && exp) {
+        bookNotes.value = `Interested in: ${exp}.`;
+      }
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  document.querySelectorAll("[data-select-tour]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const spot = card.dataset.selectTour;
+      if (bookNotes && spot) {
+        bookNotes.value = `Would love to include ${spot} in my Sri Lanka itinerary.`;
+      }
+    });
+  });
+
+  const bookingForm = document.getElementById("bookingForm");
+  const bookingSuccess = document.getElementById("bookingSuccess");
+  const bookingSummaryText = document.getElementById("bookingSummaryText");
+  const whatsappSendBtn = document.getElementById("whatsappSendBtn");
+  const editBookingBtn = document.getElementById("editBookingBtn");
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById("bookName");
+      const emailInput = document.getElementById("bookEmail");
+      const phoneInput = document.getElementById("bookPhone");
+
+      let valid = true;
+      [nameInput, emailInput, phoneInput].forEach((input) => {
+        const empty = !input.value.trim();
+        input.classList.toggle("is-invalid", empty);
+        if (empty) valid = false;
+      });
+
+      if (!valid) {
+        const firstInvalid = bookingForm.querySelector(".is-invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const guestName = nameInput.value.trim();
+      const guestEmail = emailInput.value.trim();
+      const guestPhone = phoneInput.value.trim();
+      const days = Math.max(1, Number(bookDays.value) || 10);
+      const rate = bookVehicle.value === "van" ? 135 : 100;
+      const total = days * rate;
+      const vehicleName = bookVehicle.value === "van" ? "Luxury KDH Van ($135/day)" : "Private Sedan Car ($100/day)";
+      const guestsLabel = bookGuests.options[bookGuests.selectedIndex].text;
+      const dateText = bookDate.value ? bookDate.value : "Flexible dates";
+      const pkgText = bookPackage.value;
+      const notesText = bookNotes.value.trim() || "No extra notes";
+
+      const formattedMessage = [
+        "*NEW TOUR BOOKING - CEYLON PARADISE TRAVEL*",
+        "----------------------------------------",
+        `*Guest Name:* ${guestName}`,
+        `*Email:* ${guestEmail}`,
+        `*WhatsApp / Phone:* ${guestPhone}`,
+        `*Tour Package:* ${pkgText}`,
+        `*Arrival Date:* ${dateText}`,
+        `*Trip Duration:* ${days} Days`,
+        `*Travelers:* ${guestsLabel}`,
+        `*Vehicle:* ${vehicleName}`,
+        `*Estimated Rate:* $${total.toLocaleString("en-US")} USD`,
+        `*Notes / Must-See:* ${notesText}`,
+        "----------------------------------------",
+        "Sent via ceylonparadisetravel.com"
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+
+      bookingSummaryText.innerHTML =
+        `Thank you, <strong>${escapeHtml(guestName)}</strong>! ` +
+        `Redirecting you to WhatsApp (<strong>076 024 6304</strong>) with your formatted ` +
+        `<strong>${escapeHtml(pkgText)}</strong> booking details.`;
+
+      whatsappSendBtn.href = waUrl;
+      bookingForm.hidden = true;
+      bookingSuccess.hidden = false;
+
+      // Auto-redirect user directly to the WhatsApp chat with formatted message
+      const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+    });
+
+    if (editBookingBtn) {
+      editBookingBtn.addEventListener("click", () => {
+        bookingSuccess.hidden = true;
+        bookingForm.hidden = false;
+      });
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[m]));
+  }
+})();
