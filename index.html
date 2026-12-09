@@ -41,6 +41,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/2.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/4.jpg" />
+  <link rel="preload" as="image" href="images/1.jpg" />
+  <link rel="preload" as="image" href="images/3.jpg" />
+  <link rel="preload" as="image" href="images/5.jpg" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Rich Structured Data for Google Search (TravelAgency, WebSite, TouristTrips, FAQPage) -->
@@ -347,7 +351,7 @@
 
           <div class="destination-cards-row">
             <a href="#booking" class="dest-card reveal" data-select-tour="Sigiriya & Cultural Triangle">
-              <img src="images/2.jpg" alt="Sigiriya Lion Rock Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/sigiriya-aerial.jpg" alt="Sigiriya Lion Rock Sri Lanka" loading="eager" decoding="async" />
               <div class="dest-overlay">
                 <span class="dest-tag">Cultural Triangle</span>
                 <div class="dest-meta">
@@ -363,7 +367,7 @@
             </a>
 
             <a href="#booking" class="dest-card reveal" data-select-tour="Kandy Sacred Temple & Culture">
-              <img src="images/7.jpg" alt="Temple of the Sacred Tooth Relic in Kandy, Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/7.jpg" alt="Temple of the Sacred Tooth Relic in Kandy, Sri Lanka" loading="eager" decoding="async" />
               <div class="dest-overlay">
                 <span class="dest-tag">Hill Capital</span>
                 <div class="dest-meta">
@@ -379,7 +383,7 @@
             </a>
 
             <a href="#booking" class="dest-card reveal" data-select-tour="Minneriya & Yala Wildlife Safari">
-              <img src="images/8.jpg" alt="Wild Asian Elephant at Minneriya Lake in Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/8.jpg" alt="Wild Asian Elephant at Minneriya Lake in Sri Lanka" loading="eager" decoding="async" />
               <div class="dest-overlay">
                 <span class="dest-tag">National Parks</span>
                 <div class="dest-meta">
@@ -398,12 +402,10 @@
       </div>
     </section>
 
-    <!-- ================= SPECIAL OFFER PANORAMIC BANNER ================= -->
+    <!-- ================= SPECIAL OFFER SPLIT BANNER (Clean Unobstructed Photo + Zero Chopping) ================= -->
     <section class="banner-section" aria-label="Private Driver Offer">
       <div class="container">
-        <div class="offer-banner reveal">
-          <img src="images/5.jpg" alt="Turquoise coast and lighthouse in Sri Lanka" class="offer-bg" loading="lazy" decoding="async" />
-          <div class="offer-scrim" aria-hidden="true"></div>
+        <div class="offer-banner-split reveal">
           <div class="offer-content">
             <div class="eyebrow-row light">
               <span class="eyebrow">ALL-INCLUSIVE PRIVATE TRANSPORT</span>
@@ -414,6 +416,9 @@
             <a href="#booking" class="btn btn-white">
               Reserve Your Dates <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
+          </div>
+          <div class="offer-media">
+            <img src="images/offer-coast.jpg" alt="Sri Lanka coastal lighthouse and turquoise waters" loading="eager" decoding="async" />
           </div>
         </div>
       </div>
@@ -437,15 +442,15 @@
             </span>
 
             <figure class="collage-card collage-top-left" data-caption="Mirissa — Wild Blue Whales &amp; Turquoise Ocean">
-              <img src="images/3.jpg" alt="Blue whale breaching off Mirissa coast in Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/3.jpg" alt="Blue whale breaching off Mirissa coast in Sri Lanka" loading="eager" decoding="async" />
             </figure>
 
             <figure class="collage-card collage-top-right" data-caption="Southern Bays — Crystal Reefs &amp; Lighthouses">
-              <img src="images/5.jpg" alt="Turquoise coast and historic white lighthouse in Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/5.jpg" alt="Turquoise coast and historic white lighthouse in Sri Lanka" loading="eager" decoding="async" />
             </figure>
 
             <figure class="collage-card collage-bottom" data-caption="Ella &amp; Tea Country — Scenic Blue Train Over Nine Arch Bridge">
-              <img src="images/4.jpg" alt="Scenic blue train crossing Nine Arch Bridge in Ella, Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/4.jpg" alt="Scenic blue train crossing Nine Arch Bridge in Ella, Sri Lanka" loading="eager" decoding="async" />
             </figure>
           </div>
 
@@ -507,7 +512,7 @@
           <article class="sig-card reveal">
             <div class="sig-img-wrap">
               <span class="sig-day-badge">10 DAYS</span>
-              <img src="images/2.jpg" alt="Classic Sri Lanka Circuit featuring Sigiriya" loading="lazy" decoding="async" />
+              <img src="images/2.jpg" alt="Classic Sri Lanka Circuit featuring Sigiriya" loading="eager" decoding="async" />
             </div>
             <div class="sig-body">
               <h3>Classic Sri Lanka Circuit</h3>
@@ -533,7 +538,7 @@
           <article class="sig-card reveal">
             <div class="sig-img-wrap">
               <span class="sig-day-badge">9 DAYS</span>
-              <img src="images/6.jpg" alt="Sri Lankan Leopard in Yala National Park" loading="lazy" decoding="async" />
+              <img src="images/6.jpg" alt="Sri Lankan Leopard in Yala National Park" loading="eager" decoding="async" />
             </div>
             <div class="sig-body">
               <h3>Wildlife &amp; Sinharaja Safari</h3>
@@ -559,7 +564,7 @@
           <article class="sig-card reveal">
             <div class="sig-img-wrap">
               <span class="sig-day-badge">7 DAYS</span>
-              <img src="images/4.jpg" alt="Pearl of the Indian Ocean Tea Country" loading="lazy" decoding="async" />
+              <img src="images/4.jpg" alt="Pearl of the Indian Ocean Tea Country" loading="eager" decoding="async" />
             </div>
             <div class="sig-body">
               <h3>Pearl of the Indian Ocean</h3>
@@ -585,7 +590,7 @@
           <article class="sig-card reveal">
             <div class="sig-img-wrap">
               <span class="sig-day-badge">14 DAYS</span>
-              <img src="images/8.jpg" alt="Wild Elephants at Minneriya Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/8.jpg" alt="Wild Elephants at Minneriya Sri Lanka" loading="eager" decoding="async" />
             </div>
             <div class="sig-body">
               <h3>Family Discovery Sri Lanka</h3>
@@ -611,7 +616,7 @@
           <article class="sig-card reveal">
             <div class="sig-img-wrap">
               <span class="sig-day-badge">3–5 DAYS</span>
-              <img src="images/7.jpg" alt="Kandy Temple of the Sacred Tooth Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/7.jpg" alt="Kandy Temple of the Sacred Tooth Sri Lanka" loading="eager" decoding="async" />
             </div>
             <div class="sig-body">
               <h3>Cultural &amp; Heritage Escape</h3>
@@ -637,7 +642,7 @@
           <article class="sig-card reveal">
             <div class="sig-img-wrap">
               <span class="sig-day-badge">3–5 DAYS</span>
-              <img src="images/1.jpg" alt="Galle Fort & Southern Coast Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/1.jpg" alt="Galle Fort & Southern Coast Sri Lanka" loading="eager" decoding="async" />
             </div>
             <div class="sig-body">
               <h3>Southern Coast &amp; Whales</h3>
@@ -679,7 +684,7 @@
           <!-- Route 1: Five Star Luxury Bespoke Tours (#luxury style) -->
           <article class="route-showcase reveal" id="luxury">
             <div class="route-visual">
-              <img src="images/2.jpg" alt="Five Star Luxury Sri Lanka Circuit featuring Sigiriya" loading="lazy" decoding="async" />
+              <img src="images/2.jpg" alt="Five Star Luxury Sri Lanka Circuit featuring Sigiriya" loading="eager" decoding="async" />
               <div class="route-visual-overlay">
                 <span class="route-badge">Five Star</span>
                 <h3>Luxury Bespoke <em>Tours</em></h3>
@@ -739,7 +744,7 @@
           <!-- Route 2: Wildlife & Sinharaja UNESCO Rainforest Tours -->
           <article class="route-showcase route-reverse reveal" id="wildlife">
             <div class="route-visual">
-              <img src="images/9.jpg" alt="Wild Asian Elephant in Sinharaja Rainforest Sri Lanka" loading="lazy" decoding="async" />
+              <img src="images/9.jpg" alt="Wild Asian Elephant in Sinharaja Rainforest Sri Lanka" loading="eager" decoding="async" />
               <div class="route-visual-overlay">
                 <span class="route-badge">Safari &amp; Rainforest</span>
                 <h3>Wildlife &amp; <em>Sinharaja Tours</em></h3>
@@ -819,9 +824,10 @@
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-large reveal" data-exp="Ancient Kingdoms & UNESCO Heritage">
-            <img src="images/7.jpg" alt="Temple of the Sacred Tooth Relic in Kandy" loading="lazy" decoding="async" />
-            <div class="bento-scrim"></div>
+          <article class="bento-card reveal" data-exp="Ancient Kingdoms & UNESCO Heritage">
+            <div class="bento-media">
+              <img src="images/kandy-temple.jpg" alt="Temple of the Sacred Tooth Relic in Kandy at twilight" loading="eager" decoding="async" />
+            </div>
             <div class="bento-content">
               <span class="bento-tag">Heritage &amp; Culture</span>
               <h3>2,500 Years of Royal Kingdoms</h3>
@@ -831,8 +837,9 @@
           </article>
 
           <article class="bento-card reveal" data-exp="Misty Tea Trails & Scenic Railways">
-            <img src="images/4.jpg" alt="Tea Highlands and Train in Ella" loading="lazy" decoding="async" />
-            <div class="bento-scrim"></div>
+            <div class="bento-media">
+              <img src="images/4.jpg" alt="Tea Highlands and Train in Ella" loading="eager" decoding="async" />
+            </div>
             <div class="bento-content">
               <span class="bento-tag">Highlands</span>
               <h3>Scenic Tea Railways</h3>
@@ -842,8 +849,9 @@
           </article>
 
           <article class="bento-card reveal" data-exp="Sinharaja Rainforest, Wild Leopards & Blue Whales">
-            <img src="images/9.jpg" alt="Wild Elephant in Sinharaja Rainforest Sri Lanka" loading="lazy" decoding="async" />
-            <div class="bento-scrim"></div>
+            <div class="bento-media">
+              <img src="images/sinharaja-stream.jpg" alt="Sinharaja UNESCO Rainforest stream and canopy in Sri Lanka" loading="eager" decoding="async" />
+            </div>
             <div class="bento-content">
               <span class="bento-tag">Wildlife &amp; Rainforest</span>
               <h3>Sinharaja, Leopards &amp; Whales</h3>
@@ -852,9 +860,10 @@
             </div>
           </article>
 
-          <article class="bento-card bento-wide reveal" data-exp="Boutique Coastal Living & Galle Fort">
-            <img src="images/5.jpg" alt="Turquoise Lagoon and Lighthouse in Southern Sri Lanka" loading="lazy" decoding="async" />
-            <div class="bento-scrim"></div>
+          <article class="bento-card reveal" data-exp="Boutique Coastal Living & Galle Fort">
+            <div class="bento-media">
+              <img src="images/galle-fort.jpg" alt="Aerial view of Galle Fort ramparts and lighthouse in Sri Lanka" loading="eager" decoding="async" />
+            </div>
             <div class="bento-content">
               <span class="bento-tag">Coast &amp; Dining</span>
               <h3>Colonial Fortresses &amp; Turquoise Lagoons</h3>

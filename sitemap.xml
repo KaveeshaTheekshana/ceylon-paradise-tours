@@ -38,5 +38,21 @@
       <image:loc>https://ceylonparadisetravel.com/images/9.jpg</image:loc>
       <image:title>Sinharaja Rainforest UNESCO Wildlife Tour Sri Lanka</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/sigiriya-aerial.jpg</image:loc>
+      <image:title>Sigiriya Rock Fortress Aerial View Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/sinharaja-stream.jpg</image:loc>
+      <image:title>Sinharaja Rainforest Stream Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/galle-fort.jpg</image:loc>
+      <image:title>Galle Fort Coast and Lighthouse Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ceylonparadisetravel.com/images/kandy-temple.jpg</image:loc>
+      <image:title>Temple of the Sacred Tooth Relic Kandy Twilight</image:title>
+    </image:image>
   </url>
 </urlset>
