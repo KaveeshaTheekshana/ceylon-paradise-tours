@@ -292,9 +292,9 @@
     });
   }
 
-  document.querySelectorAll(".bento-pill-btn").forEach((btn) => {
+  document.querySelectorAll(".exp-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const exp = btn.closest(".bento-card").dataset.exp;
+      const exp = btn.closest(".exp-card").dataset.exp;
       if (bookNotes && exp) {
         bookNotes.value = `Interested in: ${exp}.`;
       }

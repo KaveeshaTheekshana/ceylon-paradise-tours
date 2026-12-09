@@ -45,7 +45,7 @@
   <link rel="preload" as="image" href="images/1.jpg" />
   <link rel="preload" as="image" href="images/3.jpg" />
   <link rel="preload" as="image" href="images/5.jpg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 
   <!-- Rich Structured Data for Google Search (TravelAgency, WebSite, TouristTrips, FAQPage) -->
   <script type="application/ld+json">
@@ -824,52 +824,58 @@
           <a href="#booking" class="text-link">Build Custom Itinerary &rarr;</a>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card reveal" data-exp="Ancient Kingdoms & UNESCO Heritage">
-            <div class="bento-media">
-              <img src="images/kandy-temple.jpg" alt="Temple of the Sacred Tooth Relic in Kandy at twilight" loading="eager" decoding="async" />
+        <p class="mobile-swipe-hint" aria-hidden="true">Swipe to explore experiences &rarr;</p>
+
+        <div class="exp-deck">
+          <article class="exp-card reveal" data-exp="Ancient Kingdoms & UNESCO Heritage">
+            <div class="exp-media">
+              <span class="exp-num">01</span>
+              <img src="images/kandy-temple.jpg" alt="Temple of the Sacred Tooth Relic in Kandy at twilight" width="540" height="360" loading="eager" decoding="async" />
             </div>
-            <div class="bento-content">
-              <span class="bento-tag">Heritage &amp; Culture</span>
+            <div class="exp-body">
+              <span class="exp-tag">Heritage &amp; Culture</span>
               <h3>2,500 Years of Royal Kingdoms</h3>
               <p>Walk barefoot through Dambulla's gilded cave temples, climb Sigiriya at first light, and witness evening ceremonies in Kandy.</p>
-              <button type="button" class="bento-pill-btn">Add to My Trip &rarr;</button>
+              <button type="button" class="exp-btn">Add to My Trip &rarr;</button>
             </div>
           </article>
 
-          <article class="bento-card reveal" data-exp="Misty Tea Trails & Scenic Railways">
-            <div class="bento-media">
-              <img src="images/4.jpg" alt="Tea Highlands and Train in Ella" loading="eager" decoding="async" />
+          <article class="exp-card reveal" data-exp="Misty Tea Trails & Scenic Railways">
+            <div class="exp-media">
+              <span class="exp-num">02</span>
+              <img src="images/4.jpg" alt="Tea Highlands and Train in Ella" width="1200" height="675" loading="eager" decoding="async" />
             </div>
-            <div class="bento-content">
-              <span class="bento-tag">Highlands</span>
+            <div class="exp-body">
+              <span class="exp-tag">Highlands</span>
               <h3>Scenic Tea Railways</h3>
               <p>Reserved scenic rail seats while your chauffeur meets you at every station with your luggage.</p>
-              <button type="button" class="bento-pill-btn">Add to My Trip &rarr;</button>
+              <button type="button" class="exp-btn">Add to My Trip &rarr;</button>
             </div>
           </article>
 
-          <article class="bento-card reveal" data-exp="Sinharaja Rainforest, Wild Leopards & Blue Whales">
-            <div class="bento-media">
-              <img src="images/sinharaja-stream.jpg" alt="Sinharaja UNESCO Rainforest stream and canopy in Sri Lanka" loading="eager" decoding="async" />
+          <article class="exp-card reveal" data-exp="Sinharaja Rainforest, Wild Leopards & Blue Whales">
+            <div class="exp-media">
+              <span class="exp-num">03</span>
+              <img src="images/sinharaja-stream.jpg" alt="Sinharaja UNESCO Rainforest stream and canopy in Sri Lanka" width="700" height="400" loading="eager" decoding="async" />
             </div>
-            <div class="bento-content">
-              <span class="bento-tag">Wildlife &amp; Rainforest</span>
+            <div class="exp-body">
+              <span class="exp-tag">Wildlife &amp; Rainforest</span>
               <h3>Sinharaja, Leopards &amp; Whales</h3>
               <p>Trek UNESCO Sinharaja Rainforest, join dawn Yala 4x4 safaris &amp; sail with Mirissa blue whales.</p>
-              <button type="button" class="bento-pill-btn">Add to My Trip &rarr;</button>
+              <button type="button" class="exp-btn">Add to My Trip &rarr;</button>
             </div>
           </article>
 
-          <article class="bento-card reveal" data-exp="Boutique Coastal Living & Galle Fort">
-            <div class="bento-media">
-              <img src="images/galle-fort.jpg" alt="Aerial view of Galle Fort ramparts and lighthouse in Sri Lanka" loading="eager" decoding="async" />
+          <article class="exp-card reveal" data-exp="Boutique Coastal Living & Galle Fort">
+            <div class="exp-media">
+              <span class="exp-num">04</span>
+              <img src="images/galle-fort.jpg" alt="Aerial view of Galle Fort ramparts and lighthouse in Sri Lanka" width="1000" height="480" loading="eager" decoding="async" />
             </div>
-            <div class="bento-content">
-              <span class="bento-tag">Coast &amp; Dining</span>
+            <div class="exp-body">
+              <span class="exp-tag">Coast &amp; Dining</span>
               <h3>Colonial Fortresses &amp; Turquoise Lagoons</h3>
               <p>Sunset strolls along 17th-century Dutch ramparts, spice-garden lunches, and secluded south-coast coves.</p>
-              <button type="button" class="bento-pill-btn">Add to My Trip &rarr;</button>
+              <button type="button" class="exp-btn">Add to My Trip &rarr;</button>
             </div>
           </article>
         </div>
@@ -1231,6 +1237,6 @@
     <p id="lightboxCaption"></p>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
