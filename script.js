@@ -25,61 +25,44 @@
   }
 
   /* =========================================================
-     2. HERO AUTO-SLIDER + MOBILE STORY BARS + THUMB DOCK
+     2. HERO AUTO-SLIDER + ARROWS + MOBILE STORY BARS
      ========================================================= */
   const slideMeta = [
     {
       eyebrow: "CEYLON PARADISE TRAVEL",
-      title: "Discover Sri Lanka,<br /><em>Live Better</em>",
-      desc: "Climb ancient sky citadels, glide past misty tea ridges, and sail beside blue whales—crafted around your pace with a private chauffeur-guide.",
-      label: "01 / 05 · Sigiriya Rock Fortress",
-      locTitle: "Sigiriya, Cultural Triangle",
-      locSub: "UNESCO 5th-Century Sky Citadel"
+      title: "Ancient Wonders<br /><em>of Sri Lanka</em>",
+      desc: "Climb Sigiriya's legendary rock fortress, ride misty tea-country rails, and track wild leopards & blue whales with your private chauffeur-guide."
     },
     {
       eyebrow: "MISTY TEA HIGHLANDS",
-      title: "Scenic Rails,<br /><em>Emerald Hills</em>",
-      desc: "Glide across Ella's iconic Nine Arch Bridge through misty tea plantations, waterfalls, and cool mountain towns.",
-      label: "02 / 05 · Ella & Nine Arch Bridge",
-      locTitle: "Ella, Hill Country",
-      locSub: "Nine Arch Bridge & Ceylon Tea Estates"
+      title: "Tea Country<br /><em>Nuwara Eliya &amp; Ella</em>",
+      desc: "Glide across Ella's iconic Nine Arch Bridge through misty tea plantations, waterfalls, and cool mountain towns."
     },
     {
       eyebrow: "UNESCO HERITAGE COAST",
-      title: "Timeless Streets,<br /><em>Ocean Breezes</em>",
-      desc: "Stroll cobblestone ramparts inside 17th-century Galle Fort as golden sunsets meet the Indian Ocean.",
-      label: "03 / 05 · Galle Fort Peninsula",
-      locTitle: "Galle Fort, Southern Coast",
-      locSub: "17th-Century Dutch Coastal Ramparts"
+      title: "Galle Fort &amp;<br /><em>Southern Coast</em>",
+      desc: "Stroll cobblestone ramparts inside 17th-century Galle Fort as golden sunsets meet the Indian Ocean."
     },
     {
       eyebrow: "OCEAN EXPEDITIONS",
-      title: "Wild Seas,<br /><em>Blue Whales</em>",
-      desc: "Sail from Mirissa at dawn to witness majestic blue whales and playful dolphins in deep turquoise waters.",
-      label: "04 / 05 · Mirissa Whale Watching",
-      locTitle: "Mirissa, Deep South",
-      locSub: "Blue Whale & Dolphin Ocean Shelf"
+      title: "Whale Watching<br /><em>in Mirissa</em>",
+      desc: "Sail from Mirissa at dawn to witness majestic blue whales and playful dolphins in deep turquoise waters."
     },
     {
-      eyebrow: "SOUTHERN SHORES",
-      title: "Golden Beaches,<br /><em>Endless Calm</em>",
-      desc: "Unwind along palm-fringed bays, coral lagoons, and historic coastal lighthouses at your own private pace.",
-      label: "05 / 05 · Southern Coastline",
-      locTitle: "Dondra & Southern Bays",
-      locSub: "Crystal Coral Lagoons & Lighthouses"
+      eyebrow: "TROPICAL ISLAND SHORES",
+      title: "Golden Shores &amp;<br /><em>Coral Lagoons</em>",
+      desc: "Unwind along palm-fringed bays, coral reefs, and historic coastal lighthouses at your own private pace."
     }
   ];
 
   const slides = document.querySelectorAll(".hero-slide");
   const dots = document.querySelectorAll(".hero-dot");
-  const heroThumbs = document.querySelectorAll("#heroThumbDock .hero-thumb");
+  const heroPrev = document.getElementById("heroPrev");
+  const heroNext = document.getElementById("heroNext");
   const storyBars = document.querySelectorAll("#mobileStoryBars .story-bar");
   const eyebrowEl = document.getElementById("heroEyebrow");
   const titleEl = document.getElementById("heroTitle");
   const descEl = document.getElementById("heroDesc");
-  const labelEl = document.getElementById("heroSlideLabel");
-  const locTitleEl = document.getElementById("heroLocTitle");
-  const locSubEl = document.getElementById("heroLocSub");
   const heroSection = document.querySelector(".hero-section");
 
   let activeSlide = 0;
@@ -104,24 +87,19 @@
     slides[activeSlide].classList.remove("is-active");
     dots[activeSlide].classList.remove("is-active");
     dots[activeSlide].setAttribute("aria-selected", "false");
-    if (heroThumbs[activeSlide]) heroThumbs[activeSlide].classList.remove("is-active");
 
     activeSlide = next;
 
     slides[activeSlide].classList.add("is-active");
     dots[activeSlide].classList.add("is-active");
     dots[activeSlide].setAttribute("aria-selected", "true");
-    if (heroThumbs[activeSlide]) heroThumbs[activeSlide].classList.add("is-active");
     syncStoryBars(activeSlide);
 
     const meta = slideMeta[activeSlide];
     if (meta) {
-      eyebrowEl.textContent = meta.eyebrow;
-      titleEl.innerHTML = meta.title;
-      descEl.textContent = meta.desc;
-      labelEl.textContent = meta.label;
-      if (locTitleEl) locTitleEl.textContent = meta.locTitle;
-      if (locSubEl) locSubEl.textContent = meta.locSub;
+      if (eyebrowEl) eyebrowEl.textContent = meta.eyebrow;
+      if (titleEl) titleEl.innerHTML = meta.title;
+      if (descEl) descEl.textContent = meta.desc;
     }
   }
 
@@ -145,12 +123,19 @@
       });
     });
 
-    heroThumbs.forEach((thumb) => {
-      thumb.addEventListener("click", () => {
-        goToSlide(Number(thumb.dataset.index));
+    if (heroPrev) {
+      heroPrev.addEventListener("click", () => {
+        goToSlide(activeSlide - 1);
         startAutoSlide();
       });
-    });
+    }
+
+    if (heroNext) {
+      heroNext.addEventListener("click", () => {
+        goToSlide(activeSlide + 1);
+        startAutoSlide();
+      });
+    }
 
     let touchStartX = 0;
     heroSection.addEventListener("touchstart", (e) => {
