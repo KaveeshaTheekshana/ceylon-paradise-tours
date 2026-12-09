@@ -52,6 +52,110 @@ body {
   line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Tamper-proof KAVEEZ SENTINEL gate: hides site if script or origin guard is removed */
+html:not(.ks-verified) body > header,
+html:not(.ks-verified) body > main,
+html:not(.ks-verified) body > footer,
+html:not(.ks-verified) body > .floating-whatsapp,
+html:not(.ks-verified) body > .tour-modal,
+html:not(.ks-verified) body > .lightbox {
+  display: none !important;
+}
+
+html.ks-verified .ks-lock-screen {
+  display: none !important;
+}
+
+.ks-lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #0a0a0c;
+  color: #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ks-lock-card {
+  width: 100%;
+  max-width: 410px;
+  background: #121215;
+  border: 1px solid #26262b;
+  border-radius: 12px;
+  padding: 28px 28px 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+}
+
+.ks-lock-brand {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-bottom: 14px;
+}
+
+.ks-lock-title {
+  margin: 0 0 10px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ef4444;
+  line-height: 1.3;
+}
+
+.ks-lock-msg {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.ks-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: #1d1d22;
+  border: 1px solid #303038;
+  color: #f4f4f5;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ks-lock-btn:hover {
+  background: #27272e;
+  border-color: #52525b;
+}
+
+.ks-lock-code {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #222227;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #52525b;
 }
 
 img {

@@ -4,6 +4,125 @@
   const WHATSAPP_NUMBER = "94775872075"; // +94 77 587 2075
 
   /* =========================================================
+     0. KAVEEZ SENTINEL — DOMAIN LOCK, ANTI-COPY & DEVTOOLS GUARD
+     ========================================================= */
+  const _ua = navigator.userAgent || "";
+  const _isBot = /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex|applebot|facebookexternalhit|twitterbot|whatsapp|linkedinbot/i.test(_ua);
+  const _allowedB64 = ["Y2V5bG9ucGFyYWRpc2V0b3VyLmNvbQ==", "d3d3LmNleWxvbnBhcmFkaXNldG91ci5jb20=", "a2F2ZWVzaGF0aGVla3NoYW5hLmdpdGh1Yi5pbw=="];
+  const _host = (location.hostname || "").toLowerCase();
+
+  function showSentinelLock(code, heading, desc) {
+    document.documentElement.classList.remove("ks-verified", "ks-ready");
+    const existingFb = document.getElementById("ksLockFallback");
+    if (existingFb) existingFb.remove();
+    if (document.getElementById("ksLockScreen")) return;
+
+    // Stop media downloads & clear protected DOM before media renders
+    document.querySelectorAll("img").forEach((img) => {
+      img.removeAttribute("src");
+    });
+    document.querySelectorAll("header, main, footer, .floating-whatsapp, .tour-modal, .lightbox").forEach((el) => {
+      el.remove();
+    });
+
+    const lock = document.createElement("div");
+    lock.id = "ksLockScreen";
+    lock.className = "ks-lock-screen";
+    lock.innerHTML =
+      `<div class="ks-lock-card" role="alert">` +
+      `<span class="ks-lock-brand">KAVEEZ SENTINEL</span>` +
+      `<div class="ks-lock-title">${heading}</div>` +
+      `<p class="ks-lock-msg">${desc}</p>` +
+      `<a href="https://kaveesha.top/" target="_blank" rel="noopener noreferrer" class="ks-lock-btn">` +
+      `Contact Developer &mdash; Kaveesha Theekshana &rarr;` +
+      `</a>` +
+      `<div class="ks-lock-code">${code}</div>` +
+      `</div>`;
+    document.body.appendChild(lock);
+  }
+
+  function isAuthorizedOrigin() {
+    if (_isBot) return true;
+    if (location.protocol === "file:" || !_host) return false;
+    return _allowedB64.some((b) => {
+      try { return _host === atob(b); } catch { return false; }
+    });
+  }
+
+  const headGuardEl = document.getElementById("ks-sentinel");
+  if (
+    window.__KS_BLOCKED ||
+    !headGuardEl ||
+    window.__KS_KEY !== "cpt_ks_9477_ok" ||
+    !isAuthorizedOrigin()
+  ) {
+    const errCode = window.__KS_BLOCKED || "ERR_ORIGIN_MISMATCH";
+    const errTitle = errCode === "ERR_DEVTOOLS_DETECTED" ? "403 | Security Lock" : "403 | Unauthorized Host";
+    const errText = errCode === "ERR_DEVTOOLS_DETECTED"
+      ? "Developer tools inspection is blocked. This protected source code cannot be inspected or copied."
+      : "Domain verification failed. This source code is protected and cannot be executed outside its authorized cloud environment.";
+    showSentinelLock(errCode, errTitle, errText);
+    return;
+  }
+
+  // Verified authorized environment
+  document.documentElement.classList.add("ks-verified");
+
+  if (!_isBot) {
+    // Block right-click, copy, cut, drag, and paste outside booking inputs
+    const isFormField = (el) => el && el.closest && el.closest("#bookingForm input, #bookingForm textarea, #bookingForm select");
+
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("dragstart", (e) => e.preventDefault());
+    ["copy", "cut", "selectstart"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (!isFormField(e.target)) e.preventDefault();
+      });
+    });
+    document.addEventListener("paste", (e) => {
+      if (!isFormField(e.target)) e.preventDefault();
+    });
+
+    // Block DevTools, View-Source, Save-Page & Print shortcuts
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toUpperCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+      const isDevShortcut =
+        e.key === "F12" ||
+        (ctrlOrMeta && e.shiftKey && ["I", "J", "C", "K"].includes(k)) ||
+        (ctrlOrMeta && ["U", "S", "P"].includes(k));
+      if (isDevShortcut) {
+        e.preventDefault();
+        e.stopPropagation();
+        try { Function("debugger")(); } catch (_) {}
+        showSentinelLock(
+          "ERR_DEVTOOLS_DETECTED",
+          "403 | Security Lock",
+          "Developer tools and source inspection are disabled on this protected site."
+        );
+      }
+    });
+
+    // Continuous lightweight DevTools window-delta guard (desktop only)
+    const checkDevTools = () => {
+      if (window.innerWidth >= 769) {
+        const wDiff = window.outerWidth - window.innerWidth > 170;
+        const hDiff = window.outerHeight - window.innerHeight > 170;
+        if (wDiff || hDiff) {
+          try { Function("debugger")(); } catch (_) {}
+          showSentinelLock(
+            "ERR_DEVTOOLS_DETECTED",
+            "403 | Security Lock",
+            "Developer tools inspection is blocked. This protected source code cannot be inspected or copied."
+          );
+        }
+      }
+    };
+    window.addEventListener("resize", checkDevTools, { passive: true });
+    window.setInterval(checkDevTools, 1800);
+  }
+
+  /* =========================================================
      1. SCROLL REVEAL (Lightweight IntersectionObserver)
      ========================================================= */
   const revealEls = document.querySelectorAll(".reveal");
@@ -377,7 +496,7 @@
         `*Estimated Rate:* $${total.toLocaleString("en-US")} USD`,
         `*Notes / Must-See:* ${notesText}`,
         "----------------------------------------",
-        "Sent via ceylonparadisetravel.com"
+        "Sent via ceylonparadisetour.com"
       ].join("\n");
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;

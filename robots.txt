@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ceylonparadisetravel.com/sitemap.xml
+Sitemap: https://ceylonparadisetour.com/sitemap.xml
